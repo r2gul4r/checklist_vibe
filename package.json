@@ -1,0 +1,30 @@
+{
+  "name": "checklist-vibe",
+  "version": "0.1.0",
+  "description": "A zero-dependency checklist quality harness for architecture, lint, review, and test gates.",
+  "license": "UNLICENSED",
+  "type": "module",
+  "bin": {
+    "checklist-vibe": "./scripts/quality-harness.mjs",
+    "quality-harness": "./scripts/quality-harness.mjs"
+  },
+  "files": [
+    "harness.config.json",
+    "schema/",
+    "scripts/",
+    "templates/",
+    "examples/",
+    "README.md"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/r2gul4r/checklist_vibe.git"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "check": "node scripts/quality-harness.mjs --root examples/good-project --config harness.config.json",
+    "check:example": "node scripts/quality-harness.mjs --root examples/good-project --config harness.config.json"
+  }
+}

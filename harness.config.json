@@ -1,0 +1,135 @@
+{
+  "$schema": "./schema/quality-harness.schema.json",
+  "source": {
+    "include": [
+      "src/**/*.ts",
+      "src/**/*.tsx",
+      "src/**/*.js",
+      "src/**/*.jsx"
+    ],
+    "exclude": [
+      "**/*.test.*",
+      "**/*.spec.*",
+      "**/__tests__/**",
+      "dist/**",
+      "build/**",
+      "coverage/**",
+      "node_modules/**"
+    ]
+  },
+  "tests": {
+    "include": [
+      "src/**/*.test.ts",
+      "src/**/*.spec.ts",
+      "src/**/*.test.tsx",
+      "src/**/*.spec.tsx",
+      "src/**/*.test.js",
+      "src/**/*.spec.js"
+    ],
+    "requiredEdgeCaseTerms": [
+      "empty",
+      "null",
+      "boundary",
+      "failure",
+      "side effect"
+    ],
+    "requiredAssertionTerms": [
+      "expect(",
+      "assert(",
+      "assert."
+    ],
+    "mockBoundaryPathPattern": "(api|client|gateway|repository|adapter|port|external|infra)"
+  },
+  "architecture": {
+    "layers": [
+      {
+        "name": "shared",
+        "path": "src/shared/**",
+        "mayImport": [
+          "shared"
+        ]
+      },
+      {
+        "name": "domain",
+        "path": "src/domain/**",
+        "mayImport": [
+          "domain",
+          "shared"
+        ]
+      },
+      {
+        "name": "application",
+        "path": "src/application/**",
+        "mayImport": [
+          "application",
+          "domain",
+          "shared"
+        ]
+      },
+      {
+        "name": "infrastructure",
+        "path": "src/infrastructure/**",
+        "mayImport": [
+          "infrastructure",
+          "application",
+          "domain",
+          "shared"
+        ]
+      },
+      {
+        "name": "interface",
+        "path": "src/interface/**",
+        "mayImport": [
+          "interface",
+          "application",
+          "domain",
+          "shared"
+        ]
+      }
+    ],
+    "ssot": {
+      "typePaths": [
+        "src/domain/**",
+        "src/application/ports/**",
+        "src/shared/types/**"
+      ],
+      "utilityPaths": [
+        "src/shared/utils/**"
+      ],
+      "shapePaths": [
+        "src/shared/shapes/**"
+      ]
+    }
+  },
+  "typescript": {
+    "config": "tsconfig.json",
+    "strictRequired": true
+  },
+  "eslint": {
+    "configFiles": [
+      "eslint.config.js",
+      "eslint.config.mjs",
+      "eslint.config.cjs",
+      ".eslintrc.js",
+      ".eslintrc.cjs",
+      ".eslintrc.json"
+    ],
+    "requiredRuleKeys": [
+      "complexity",
+      "max-depth",
+      "max-lines",
+      "max-lines-per-function",
+      "@typescript-eslint/no-explicit-any",
+      "no-empty",
+      "no-useless-catch"
+    ]
+  },
+  "limits": {
+    "maxFileLines": 300,
+    "maxFunctionLines": 60,
+    "maxDepth": 3,
+    "maxComplexity": 10,
+    "maxFanIn": 12,
+    "maxFanOut": 12
+  }
+}

@@ -1,0 +1,203 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Quality Harness Config",
+  "type": "object",
+  "required": [
+    "source",
+    "tests",
+    "architecture",
+    "typescript",
+    "eslint",
+    "limits"
+  ],
+  "properties": {
+    "source": {
+      "type": "object",
+      "required": [
+        "include",
+        "exclude"
+      ],
+      "properties": {
+        "include": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "exclude": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "tests": {
+      "type": "object",
+      "required": [
+        "include",
+        "requiredEdgeCaseTerms",
+        "requiredAssertionTerms",
+        "mockBoundaryPathPattern"
+      ],
+      "properties": {
+        "include": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "requiredEdgeCaseTerms": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "requiredAssertionTerms": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "mockBoundaryPathPattern": {
+          "type": "string"
+        }
+      }
+    },
+    "architecture": {
+      "type": "object",
+      "required": [
+        "layers",
+        "ssot"
+      ],
+      "properties": {
+        "layers": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "name",
+              "path",
+              "mayImport"
+            ],
+            "properties": {
+              "name": {
+                "type": "string"
+              },
+              "path": {
+                "type": "string"
+              },
+              "mayImport": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        },
+        "ssot": {
+          "type": "object",
+          "required": [
+            "typePaths",
+            "utilityPaths",
+            "shapePaths"
+          ],
+          "properties": {
+            "typePaths": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "utilityPaths": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "shapePaths": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          }
+        }
+      }
+    },
+    "typescript": {
+      "type": "object",
+      "required": [
+        "config",
+        "strictRequired"
+      ],
+      "properties": {
+        "config": {
+          "type": "string"
+        },
+        "strictRequired": {
+          "type": "boolean"
+        }
+      }
+    },
+    "eslint": {
+      "type": "object",
+      "required": [
+        "configFiles",
+        "requiredRuleKeys"
+      ],
+      "properties": {
+        "configFiles": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "requiredRuleKeys": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "limits": {
+      "type": "object",
+      "required": [
+        "maxFileLines",
+        "maxFunctionLines",
+        "maxDepth",
+        "maxComplexity",
+        "maxFanIn",
+        "maxFanOut"
+      ],
+      "properties": {
+        "maxFileLines": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "maxFunctionLines": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "maxDepth": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "maxComplexity": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "maxFanIn": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "maxFanOut": {
+          "type": "integer",
+          "minimum": 1
+        }
+      }
+    }
+  }
+}
